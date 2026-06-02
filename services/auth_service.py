@@ -25,14 +25,17 @@ def register(data):
         password=hashed,
         dob=dob,
         college=data.get('college'),
-        role=data.get('role', 'user'),
+        role='user',
         phno=data.get('phno'),
         skills=data.get('skills',[]),
         github=data.get('github'),
         linkedin=data.get('linkedin')
     )
     user.save()
-    return {"message": "User Registered Successfully"}, 201
+    return {
+    "message": "User Registered Successfully",
+    "user_id": str(user.id)
+}, 201
 
 def login(data):
     email=data.get('email')
