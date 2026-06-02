@@ -87,6 +87,32 @@
 
         <section class="dashboard-section">
 
+    <h2>Quick Actions</h2>
+
+    <div class="feature-grid">
+
+        <a href="/hackathons" class="feature-card">
+            <h3>Manage Hackathons</h3>
+        </a>
+
+        <a href="/problems" class="feature-card">
+            <h3>Manage Problems</h3>
+        </a>
+
+        <a href="/admin_submissions" class="feature-card">
+            <h3>View Submissions</h3>
+        </a>
+
+        <a href="/leaderboard-page" class="feature-card">
+            <h3>Leaderboard</h3>
+        </a>
+
+    </div>
+
+</section>
+
+        <section class="dashboard-section">
+
             <h2>
                 Registrations
             </h2>
@@ -98,9 +124,56 @@
             </div>
 
         </section>
+        <section class="dashboard-section">
+
+    <h2>Users</h2>
+
+    <div id="userContainer"
+         class="feature-grid">
+
+    </div>
+
+</section>
+<section class="dashboard-section">
+
+    <h2>Teams</h2>
+
+    <div id="teamContainer"
+         class="feature-grid">
+
+    </div>
+
+</section>
+
 
     </section>
+    <div id="deleteModal" class="modal">
 
+    <div class="modal-content">
+
+        <h3>Delete Team?</h3>
+
+        <p>
+            This action cannot be undone.
+        </p>
+
+        <button
+            class="btn"
+            id="confirmDeleteBtn">
+
+            Delete
+        </button>
+
+        <button
+            class="btn"
+            onclick="closeDeleteModal()">
+
+            Cancel
+        </button>
+
+    </div>
+
+</div>
     <div id="toast"></div>
 
     <script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>

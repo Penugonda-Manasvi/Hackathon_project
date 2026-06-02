@@ -81,6 +81,12 @@ def create_app():
     @app.route('/leaderboard-page')
     def leaderboard_page():
         return render_template('leaderboard.html')
+    @app.route('/admin_submissions')
+    def admin_submissions():
+
+        return render_template(
+        'admin_submissions.html'
+    )
 
     # @app.errorhandler(404)
     # def not_found(error):

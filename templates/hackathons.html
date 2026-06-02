@@ -1,79 +1,109 @@
 <!DOCTYPE html>
+
 <html>
 
 <head>
+<title>Hackathons</title>
 
-    <title>Hackathons</title>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/main.css') }}">
 
 </head>
 
 <body>
 
-    <nav>
+<nav>
 
-        <h2>Hackathon Platform</h2>
+    <h2>Hackathon Platform</h2>
 
-        <div>
+    <div>
 
-            <a href="/dashboard">Dashboard</a>
-            <a href="/teams">Teams</a>
-            <a href="/">Home</a>
-
-        </div>
-
-    </nav>
-
-    <section class="dashboard-container">
-
-        <h1>
-            Available Hackathons
-        </h1>
-
-        <div
-            id="hackathonsContainer"
-            class="feature-grid">
-
-        </div>
-
-    </section>
-
-    <div id="registerModal"
-         class="modal">
-
-        <div class="modal-content">
-
-            <h2>
-                Register Team
-            </h2>
-
-            <select id="teamSelect">
-
-            </select>
-
-            <textarea
-                id="idea"
-                placeholder="Enter your idea">
-
-            </textarea>
-
-            <button
-                id="registerBtn"
-                class="btn">
-
-                Register
-
-            </button>
-
-        </div>
+        <a href="/admin">Dashboard</a>
+        <a href="/teams">Teams</a>
+        <a href="/">Home</a>
 
     </div>
 
-    <div id="toast"></div>
+</nav>
 
-    <script src="{{ url_for('static', filename='js/hackathons.js') }}"></script>
+<section class="dashboard-container">
+
+    <h1>Hackathons Management</h1>
+
+    <section
+        id="createHackathonSection"
+        class="create-team-card"
+        style="display:none;">
+
+        <h2>Create Hackathon</h2>
+
+        <input
+            type="text"
+            id="hackTitle"
+            placeholder="Hackathon Title">
+
+        <input
+            type="text"
+            id="hackTheme"
+            placeholder="Theme">
+
+        <input
+            type="date"
+            id="hackStartDate">
+
+        <input
+            type="date"
+            id="hackEndDate">
+
+        <button
+            class="btn"
+            onclick="createHackathon()">
+
+            Create Hackathon
+
+        </button>
+
+    </section>
+
+    <div
+        id="hackathonsContainer"
+        class="feature-grid">
+
+    </div>
+
+</section>
+
+<div id="registerModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <h2>Register Team</h2>
+
+        <select id="teamSelect"></select>
+
+        <textarea
+            id="idea"
+            placeholder="Enter your idea">
+
+        </textarea>
+
+        <button
+            id="registerBtn"
+            class="btn">
+
+            Register
+
+        </button>
+
+    </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/hackathons.js') }}"></script>
 
 </body>
 

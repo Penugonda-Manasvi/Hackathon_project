@@ -84,12 +84,9 @@ async function loadTeams() {
         </h3>
 
         <p>
-            Team ID:
-        </p>
-
-        <small>
-            ${team.id}
-        </small>
+    Members:
+    ${team.size}
+</p>
 
         <br><br>
 

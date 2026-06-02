@@ -48,12 +48,31 @@ def get_all_registrations_hackathon(hackathon_id):
         return [],200
     result=[]
     for i in r:
+
+        team = Team.objects(
+            id=i.team_id
+        ).first()
+
         result.append({
+
             'id': str(i.id),
-            'hackathon_id':str(i.hackathon_id),
-            'team_id': str(i.team_id),
-            'idea': i.idea,
-            'status': i.status
+
+            'hackathon_id':
+            str(i.hackathon_id),
+
+            'team_id':
+            str(i.team_id),
+
+            'team_name':
+            team.team_name
+            if team else "Unknown Team",
+
+            'idea':
+            i.idea,
+
+            'status':
+            i.status
+
         })
     return result,200
 
@@ -68,12 +87,31 @@ def get_all_registrations_team(team_id):
         return [],200
     result=[]
     for i in r:
+
+        team = Team.objects(
+            id=i.team_id
+        ).first()
+
         result.append({
+
             'id': str(i.id),
-            'hackathon_id':str(i.hackathon_id),
-            'team_id': str(i.team_id),
-            'idea': i.idea,
-            'status': i.status
+
+            'hackathon_id':
+            str(i.hackathon_id),
+
+            'team_id':
+            str(i.team_id),
+
+            'team_name':
+            team.team_name
+            if team else "Unknown Team",
+
+            'idea':
+            i.idea,
+
+            'status':
+            i.status
+
         })
     return result,200
 

@@ -131,7 +131,7 @@ async function loadSubmissions() {
 
             <p>
                 Team:
-                ${sub.team_id}
+                ${sub.team_name}
             </p>
 
             <p>
@@ -374,7 +374,7 @@ async function loadRegistrations() {
 
             <p>
                 Team:
-                ${reg.team_id}
+                ${reg.team_name}
             </p>
 
             <p>

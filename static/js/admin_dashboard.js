@@ -4,7 +4,7 @@ JSON.parse(
         "user"
     )
 );
-
+let selectedTeamId = null;
 if(
     !user ||
     user.role !== "admin"
@@ -73,6 +73,64 @@ async function loadDashboard(){
 
     const hacks =
     await hacksRes.json();
+    const userContainer =
+document.getElementById(
+    "userContainer"
+);
+
+userContainer.innerHTML = "";
+
+users.forEach(user => {
+
+    userContainer.innerHTML += `
+
+    <div class="feature-card">
+
+        <h3>${user.name}</h3>
+
+        <p>${user.email}</p>
+
+        <p>Role: ${user.role}</p>
+
+    </div>
+
+    `;
+});
+
+const teamContainer =
+document.getElementById(
+    "teamContainer"
+);
+
+teamContainer.innerHTML = "";
+
+teams.forEach(team => {
+
+    teamContainer.innerHTML += `
+
+    <div class="feature-card">
+
+        <h4>
+            ${team.team_name || "Unnamed Team"}
+        </h4>
+
+        <p>
+            Members:
+            ${team.members.length}
+        </p>
+
+        <button
+            class="btn"
+            onclick="deleteTeam('${team.id}')">
+
+            Delete Team
+
+        </button>
+
+    </div>
+
+    `;
+});
 
     document.getElementById(
         "userCount"
@@ -123,7 +181,7 @@ async function loadDashboard(){
 
                 <p>
                     Team:
-                    ${reg.team_id}
+                    ${reg.team_name}
                 </p>
 
                 <p>
@@ -147,6 +205,7 @@ async function loadDashboard(){
     ).innerText =
     registrationCount;
 }
+
 
 async function updateStatus(
     registrationId,
@@ -196,7 +255,68 @@ async function updateStatus(
     }
 }
 
+function deleteTeam(teamId){
+
+    selectedTeamId = teamId;
+
+    document.getElementById(
+        "deleteModal"
+    ).style.display = "flex";
+}
+function closeDeleteModal(){
+
+    selectedTeamId = null;
+
+    document.getElementById(
+        "deleteModal"
+    ).style.display = "none";
+}
+
 document.addEventListener(
     "DOMContentLoaded",
-    loadDashboard
+    () => {
+
+        loadDashboard();
+
+        document
+        .getElementById(
+            "confirmDeleteBtn"
+        )
+        .addEventListener(
+            "click",
+            async () => {
+
+                const response =
+                await fetch(
+
+                    `/team/delete-team/${selectedTeamId}`,
+
+                    {
+                        method:"DELETE"
+                    }
+                );
+
+                const data =
+                await response.json();
+
+                if(response.ok){
+
+                    closeDeleteModal();
+
+                    showToast(
+                        "Team Deleted Successfully"
+                    );
+
+                    loadDashboard();
+
+                }else{
+
+                    showToast(
+                        data.error ||
+                        "Delete Failed"
+                    );
+                }
+            }
+        );
+    }
 );

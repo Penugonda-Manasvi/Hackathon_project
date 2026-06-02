@@ -27,7 +27,7 @@ def submit_solution(data,team_id, hackathon_id, problem_id):
         return {
             'error': 'team did not register for this hackathon'
         }, 404
-    exist = Submission.objects(hackathon_id=ObjectId(hackathon_id),team_id=ObjectId(team_id),problem_id=ObjectId(problem_id)).first()
+    exist = Submission.objects(hackathon_id=ObjectId(hackathon_id),team_id=ObjectId(team_id)).first()
     if exist:
         return {'error': 'already submitted'}, 400
     if datetime.utcnow()>h.end_date:
@@ -56,42 +56,121 @@ def submit_solution(data,team_id, hackathon_id, problem_id):
     },201
 
 def get_all_submissions_team(team_id):
-    t=Submission.objects(team_id=ObjectId(team_id))
-    if t.count()==0:
+
+    submissions = Submission.objects(
+        team_id=ObjectId(team_id)
+    )
+
+    if submissions.count() == 0:
         return [], 200
-    result=[]
-    for i in t:
+
+    result = []
+
+    for i in submissions:
+
+        team = Team.objects(
+            id=i.team_id
+        ).first()
+
+        problem = Problem.objects(
+            id=i.problem_id
+        ).first()
+
         result.append({
-        
-        'id': str(i.id),
-        "team_id":str(i.team_id),
-        "problem_id":str(i.problem_id),
-        "hackathon_id":str(i.hackathon_id),
-        "github_link":i.github_link,
-        "demo_link":i.demo_link,
-        "ppt_link":i.ppt_link,
-        "status":i.status,
-        "score": i.score
+
+            'id': str(i.id),
+
+            'team_id': str(i.team_id),
+
+            'team_name':
+            team.team_name
+            if team else "Unknown Team",
+
+            'problem_id': str(i.problem_id),
+
+            'problem_title':
+            problem.title
+            if problem else "Unknown Problem",
+
+            'hackathon_id':
+            str(i.hackathon_id),
+
+            'github_link':
+            i.github_link,
+
+            'demo_link':
+            i.demo_link,
+
+            'ppt_link':
+            i.ppt_link,
+
+            'status':
+            i.status,
+
+            'score':
+            i.score
+
         })
+
     return result, 200
 
 def get_all_submissions_hackathon(hackathon_id):
-    t=Submission.objects(hackathon_id=ObjectId(hackathon_id))
-    if t.count()==0:
+
+    submissions = Submission.objects(
+        hackathon_id=ObjectId(hackathon_id)
+    )
+
+    if submissions.count() == 0:
         return [], 200
-    result=[]
-    for i in t:
+
+    result = []
+
+    for i in submissions:
+
+        team = Team.objects(
+            id=i.team_id
+        ).first()
+
+        problem = Problem.objects(
+            id=i.problem_id
+        ).first()
+
         result.append({
-        'id': str(i.id),
-        "team_id":str(i.team_id),
-        "problem_id":str(i.problem_id),
-        "hackathon_id":str(i.hackathon_id),
-        "github_link":i.github_link,
-        "demo_link":i.demo_link,
-        "ppt_link":i.ppt_link,
-        "status":i.status,
-        "score": i.score
+
+            'id': str(i.id),
+
+            'team_id': str(i.team_id),
+
+            'team_name':
+            team.team_name
+            if team else "Unknown Team",
+
+            'problem_id': str(i.problem_id),
+
+            'problem_title':
+            problem.title
+            if problem else "Unknown Problem",
+
+            'hackathon_id':
+            str(i.hackathon_id),
+
+            'github_link':
+            i.github_link,
+
+            'demo_link':
+            i.demo_link,
+
+            'ppt_link':
+            i.ppt_link,
+
+            'status':
+            i.status,
+
+            'score':
+            i.score
+
         })
+
     return result, 200
 
 def get_all_submissions_problem(problem_id):
@@ -130,7 +209,60 @@ def get_submission(submission_id):
         "status":i.status,
         "score": i.score
     },200
+def get_all_submissions():
 
+    submissions = Submission.objects()
+
+    if submissions.count() == 0:
+        return [], 200
+
+    result = []
+
+    for i in submissions:
+
+        team = Team.objects(
+            id=i.team_id
+        ).first()
+
+        problem = Problem.objects(
+            id=i.problem_id
+        ).first()
+
+        result.append({
+
+            'id': str(i.id),
+
+            'team_id': str(i.team_id),
+            'team_name':
+            team.team_name
+            if team else "Unknown Team",
+
+            'problem_id': str(i.problem_id),
+            'problem_title':
+            problem.title
+            if problem else "Unknown Problem",
+
+            'hackathon_id':
+            str(i.hackathon_id),
+
+            'github_link':
+            i.github_link,
+
+            'demo_link':
+            i.demo_link,
+
+            'ppt_link':
+            i.ppt_link,
+
+            'status':
+            i.status,
+
+            'score':
+            i.score
+
+        })
+
+    return result, 200
 def update_submission(data,submission_id):
     i=Submission.objects(id=ObjectId(submission_id)).first()
     if not i:

@@ -1,5 +1,12 @@
 let selectedHackathon = null;
 
+const user =
+JSON.parse(
+    localStorage.getItem(
+        "user"
+    )
+);
+
 function showToast(message){
 
     const toast =
@@ -23,54 +30,163 @@ function showToast(message){
     },3000);
 }
 
+async function createHackathon(){
+
+    const response = await fetch(
+        "/hackathon/create-hackathon",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                title:document.getElementById("hackTitle").value,
+                theme:document.getElementById("hackTheme").value,
+                start_date:document.getElementById("hackStartDate").value,
+                end_date:document.getElementById("hackEndDate").value
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if(response.ok){
+
+        showToast("Hackathon Created");
+
+        loadHackathons();
+
+    }else{
+
+        showToast(data.error || "Failed");
+    }
+}
+
+async function deleteHackathon(
+hackathonId
+){
+
+const confirmed =
+confirm(
+    "Delete this hackathon?"
+);
+
+if(!confirmed){
+    return;
+}
+
+const response =
+await fetch(
+
+    `/hackathon/delete-hackathon/${hackathonId}`,
+
+    {
+        method:"DELETE"
+    }
+);
+
+const data =
+await response.json();
+
+if(response.ok){
+
+    showToast(
+        "Hackathon Deleted"
+    );
+
+    loadHackathons();
+
+}else{
+
+    showToast(
+        data.error ||
+        "Failed"
+    );
+}
+
+}
+
+
 async function loadHackathons(){
 
-    const response =
-    await fetch(
-        "/hackathon/get-all-hackathon"
-    );
+const response =
+await fetch(
+    "/hackathon/get-all-hackathon"
+);
 
-    const hackathons =
-    await response.json();
+const hackathons =
+await response.json();
 
-    const container =
-    document.getElementById(
-        "hackathonsContainer"
-    );
+const container =
+document.getElementById(
+    "hackathonsContainer"
+);
 
-    container.innerHTML = "";
+container.innerHTML = "";
 
-    hackathons.forEach(hackathon => {
+hackathons.forEach(hackathon => {
 
-        container.innerHTML += `
+    let actions = "";
 
-        <div class="feature-card">
+    if(
+        user &&
+        user.role === "admin"
+    ){
 
-            <h3>
-                ${hackathon.title}
-            </h3>
+        actions = `
 
-            <p>
-                Theme:
-                ${hackathon.theme}
-            </p>
+        <button
+            class="btn"
+            onclick="deleteHackathon('${hackathon.id}')">
 
-            <p>
-                ${hackathon.start_date}
-            </p>
+            Delete
 
-            <button
-                class="btn"
-                onclick="openRegisterModal('${hackathon.id}')">
-
-                Register Team
-
-            </button>
-
-        </div>
+        </button>
 
         `;
-    });
+
+    }else{
+
+        actions = `
+
+        <button
+            class="btn"
+            onclick="openRegisterModal('${hackathon.id}')">
+
+            Register Team
+
+        </button>
+
+        `;
+
+    }
+
+    container.innerHTML += `
+
+    <div class="feature-card hackathon-card">
+
+        <h3>
+            ${hackathon.title}
+        </h3>
+
+        <p>
+            Theme:
+            ${hackathon.theme}
+        </p>
+
+        <p>
+            ${hackathon.start_date}
+            →
+            ${hackathon.end_date}
+        </p>
+
+        ${actions}
+
+    </div>
+
+    `;
+});
+
 }
 
 async function openRegisterModal(
@@ -200,5 +316,17 @@ window.onclick = function(event){
 
 document.addEventListener(
     "DOMContentLoaded",
-    loadHackathons
+    () => {
+
+        if(
+            user &&
+            user.role === "admin"
+        ){
+            document.getElementById(
+                "createHackathonSection"
+            ).style.display = "block";
+        }
+
+        loadHackathons();
+    }
 );

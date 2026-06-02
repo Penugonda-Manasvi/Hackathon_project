@@ -18,7 +18,7 @@
 
         <div>
 
-            <a href="/dashboard">
+            <a id="dashboardLink" href="#">
                 Dashboard
             </a>
 
@@ -39,7 +39,55 @@
         <h1>
             Problem Statements
         </h1>
+<section
+    id="createProblemSection"
+    class="create-team-card"
+    style="display:none;">
 
+    <h2>Create Problem</h2>
+
+    <select id="hackathonSelect"></select>
+
+    <input
+        type="text"
+        id="problemTitle"
+        placeholder="Problem Title">
+
+    <input
+        type="text"
+        id="problemDomain"
+        placeholder="Domain">
+
+    <select id="problemDifficulty">
+
+    <option value="Easy">
+        Easy
+    </option>
+
+    <option value="Medium">
+        Medium
+    </option>
+
+    <option value="Hard">
+        Hard
+    </option>
+
+</select>
+
+    <textarea
+    id="problemDescription"
+    placeholder="Problem Description">
+</textarea>
+
+    <button
+        class="btn"
+        onclick="createProblem()">
+
+        Add Problem
+
+    </button>
+
+</section>
         <div
             id="hackathonSelector"
             class="feature-grid">

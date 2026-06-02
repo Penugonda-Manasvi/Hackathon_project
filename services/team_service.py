@@ -165,6 +165,8 @@ def get_user_teams(user_id):
         if i.id in j.members:
             result.append({
                     'id': str(j.id),
-                    'team_name':j.team_name
+                    'team_name':j.team_name,
+                    'members': [str(m) for m in j.members],
+                    'size': j.size
                 })
     return result, 200

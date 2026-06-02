@@ -1,5 +1,14 @@
 from flask import Blueprint, request, jsonify
-from services.submission_service import submit_solution,get_all_submissions_team,get_all_submissions_hackathon,get_all_submissions_problem, get_submission,update_submission,delete_submission
+from services.submission_service import (
+    submit_solution,
+    get_all_submissions,
+    get_all_submissions_team,
+    get_all_submissions_hackathon,
+    get_all_submissions_problem,
+    get_submission,
+    update_submission,
+    delete_submission
+)
 
 submission_bp = Blueprint('submission', __name__)
 
@@ -18,6 +27,10 @@ def get_all_sub_team(team_id):
     response,status=get_all_submissions_team(
         team_id
     )
+    return jsonify(response), status
+@submission_bp.route('/get-all-submissions',methods=['GET'])
+def get_all_subs():
+    response,status = get_all_submissions()
     return jsonify(response), status
 
 @submission_bp.route('/get-all-submission/<hackathon_id>', methods=['GET'])

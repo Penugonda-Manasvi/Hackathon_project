@@ -71,66 +71,84 @@ async function loadTeams() {
             "problem_id"
         );
 
-    if (hackathonId) {
-
-        document.getElementById(
-            "hackathonId"
-        ).value =
-            hackathonId;
-
-        document.getElementById(
-            "hackathonId"
-        ).readOnly = true;
-    }
-
-    if (problemId) {
-
-        document.getElementById(
-            "problemId"
-        ).value =
-            problemId;
-
-        document.getElementById(
-            "problemId"
-        ).readOnly = true;
-    }
-
+    
     loadSubmissions();
 }
 
 async function loadSubmissions() {
-
+    
     const teamId =
-        document.getElementById(
-            "teamSelect"
-        ).value;
+    document.getElementById(
+        "teamSelect"
+    ).value;
 
-    if (!teamId) return;
+    if(!teamId) return;
 
     const response =
-        await fetch(
-            `/submission/get-all-project/${teamId}`
-        );
+await fetch(
+    `/submission/get-all-project/${teamId}`
+);
 
-    const submissions =
-        await response.json();
+const submissions =
+await response.json();
+
+console.log("Current URL:", window.location.href);
+console.log(submissions);
 
     const container =
-        document.getElementById(
-            "submissionContainer"
-        );
+document.getElementById(
+    "submissionContainer"
+);
 
-    container.innerHTML = "";
+container.innerHTML = "";
 
-    submissions.forEach(sub => {
+const submitCard =
+document.querySelector(
+    ".create-team-card"
+);
+
+const urlParams =
+new URLSearchParams(
+    window.location.search
+);
+
+const currentHackathon =
+urlParams.get(
+    "hackathon_id"
+);
+
+const filtered =
+submissions.filter(
+    sub =>
+    sub.hackathon_id ===
+    currentHackathon
+);
+
+if(filtered.length > 0){
+
+    submitCard.style.display =
+    "none";
+}
+else{
+
+    submitCard.style.display =
+    "block";
+}
+
+    filtered.forEach(sub => {
 
         container.innerHTML += `
 
         <div class="feature-card">
 
             <h3>
-                Submission
+                ${sub.problem_title}
             </h3>
+
+            <p>
+                Team:
+                ${sub.team_name}
+            </p>
 
             <p>
                 Status:
@@ -147,6 +165,26 @@ async function loadSubmissions() {
                 target="_blank">
 
                 GitHub
+
+            </a>
+
+            <br><br>
+
+            <a
+                href="${sub.demo_link}"
+                target="_blank">
+
+                Demo
+
+            </a>
+
+            <br><br>
+
+            <a
+                href="${sub.ppt_link}"
+                target="_blank">
+
+                PPT
 
             </a>
 
@@ -169,16 +207,20 @@ document
                     "teamSelect"
                 ).value;
 
-            const hackathonId =
-                document.getElementById(
-                    "hackathonId"
-                ).value;
+            const urlParams =
+new URLSearchParams(
+    window.location.search
+);
 
-            const problemId =
-                document.getElementById(
-                    "problemId"
-                ).value;
+const hackathonId =
+urlParams.get(
+    "hackathon_id"
+);
 
+const problemId =
+urlParams.get(
+    "problem_id"
+);
             const githubLink =
                 document.getElementById(
                     "githubLink"
