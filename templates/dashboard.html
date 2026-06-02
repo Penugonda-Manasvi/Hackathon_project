@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/">Home</a>
+
+            <a href="/hackathons">
+                Hackathons
+            </a>
+
+            <a href="/leaderboard-page">
+                Leaderboard
+            </a>
+
+            <a href="#"
+               onclick="logout()">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1 id="welcomeUser">
+            Welcome Back
+        </h1>
+
+        <div class="dashboard-stats">
+
+            <div class="dashboard-card">
+
+                <h3>My Teams</h3>
+
+                <h2 id="myTeamsCount">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>Active Hackathons</h3>
+
+                <h2 id="activeHackathonsCount">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>My Registrations</h3>
+
+                <h2 id="myRegistrationsCount">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>My Submissions</h3>
+
+                <h2 id="mySubmissionsCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+        <section class="dashboard-section">
+
+            <h2>
+                Available Hackathons
+            </h2>
+
+            <div id="dashboardHackathonContainer"
+                 class="feature-grid">
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+            <div class="dashboard-actions">
+
+                <a href="/teams"
+                   class="btn">
+                    My Teams
+                </a>
+
+                <a href="/hackathons"
+                   class="btn">
+                    Browse Hackathons
+                </a>
+
+                <a href="/problems"
+                   class="btn">
+                    Problems
+                </a>
+
+                <a href="/leaderboard-page"
+                   class="btn">
+                    Leaderboard
+                </a>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/">
+
+                Home
+
+            </a>
+
+            <a href="#"
+               onclick="logout()">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1>
+            Admin Dashboard
+        </h1>
+
+        <div class="dashboard-stats">
+
+            <div class="dashboard-card">
+
+                <h3>Total Users</h3>
+
+                <h2 id="userCount">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>Total Teams</h3>
+
+                <h2 id="teamCount">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>Total Hackathons</h3>
+
+                <h2 id="hackathonCount">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>Total Registrations</h3>
+
+                <h2 id="registrationCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+        <section class="dashboard-section">
+
+            <h2>
+                Registrations
+            </h2>
+
+            <div
+                id="registrationContainer"
+                class="feature-grid">
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <div id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+
+</body>
+
+</html>

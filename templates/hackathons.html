@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Hackathons</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/dashboard">Dashboard</a>
+            <a href="/teams">Teams</a>
+            <a href="/">Home</a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1>
+            Available Hackathons
+        </h1>
+
+        <div
+            id="hackathonsContainer"
+            class="feature-grid">
+
+        </div>
+
+    </section>
+
+    <div id="registerModal"
+         class="modal">
+
+        <div class="modal-content">
+
+            <h2>
+                Register Team
+            </h2>
+
+            <select id="teamSelect">
+
+            </select>
+
+            <textarea
+                id="idea"
+                placeholder="Enter your idea">
+
+            </textarea>
+
+            <button
+                id="registerBtn"
+                class="btn">
+
+                Register
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/hackathons.js') }}"></script>
+
+</body>
+
+</html>

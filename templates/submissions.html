@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Submissions</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/dashboard">Dashboard</a>
+            <a href="/problems">Problems</a>
+            <a href="/leaderboard-page">Leaderboard</a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1>
+            Submit Project
+        </h1>
+
+        <div class="create-team-card">
+
+            <select id="teamSelect"></select>
+
+            <input
+                type="text"
+                id="hackathonId"
+                placeholder="Hackathon ID">
+
+            <input
+                type="text"
+                id="problemId"
+                placeholder="Problem ID">
+
+            <input
+                type="text"
+                id="githubLink"
+                placeholder="GitHub Link">
+
+            <input
+                type="text"
+                id="demoLink"
+                placeholder="Demo Link">
+
+            <input
+                type="text"
+                id="pptLink"
+                placeholder="PPT Link">
+
+            <button
+                id="submitBtn"
+                class="btn">
+
+                Submit Project
+
+            </button>
+
+        </div>
+
+        <section class="dashboard-section">
+
+            <h2>
+                My Submissions
+            </h2>
+
+            <div
+                id="submissionContainer"
+                class="feature-grid">
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <div id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/submissions.js') }}"></script>
+
+</body>
+
+</html>

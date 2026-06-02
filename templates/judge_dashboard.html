@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Judge Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/">Home</a>
+
+            <a href="#"
+               onclick="logout()">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1>
+            Judge Dashboard
+        </h1>
+
+        <div class="create-team-card">
+
+            <h2>
+                Select Hackathon
+            </h2>
+
+            <select id="hackathonSelect">
+
+            </select>
+<section class="dashboard-section">
+
+    <h2>
+        Registration Approvals
+    </h2>
+
+    <div
+        id="registrationContainer"
+        class="feature-grid">
+
+    </div>
+
+</section>
+
+
+        </div>
+
+        <div
+            id="submissionContainer"
+            class="feature-grid">
+
+        </div>
+
+    </section>
+
+    <div id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/judge_dashboard.js') }}"></script>
+
+</body>
+
+</html>

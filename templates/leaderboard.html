@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Leaderboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/hackathons">
+                Hackathons
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1>
+            Leaderboard
+        </h1>
+
+        <div class="create-team-card">
+
+            <select id="hackathonSelect">
+
+            </select>
+
+            <button
+                class="btn"
+                onclick="loadLeaderboard()">
+
+                View Leaderboard
+
+            </button>
+
+        </div>
+
+        <div
+            id="leaderboardContainer">
+
+        </div>
+
+    </section>
+
+    <div id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+
+</body>
+
+</html>

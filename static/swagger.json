@@ -1,0 +1,1307 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Hackathon Platform API",
+        "version": "1.0"
+    },
+    "host": "127.0.0.1:5000",
+    "schemes": [
+        "http"
+    ],
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Authentication APIs"
+        },
+        {
+            "name": "Users",
+            "description": "User Management APIs"
+        },
+        {
+            "name": "Teams",
+            "description": "Team APIs"
+        },
+        {
+            "name": "Hackathons",
+            "description": "Hackathon APIs"
+        },
+        {
+            "name": "Problems",
+            "description": "Problem Statements APIs"
+        },
+        {
+            "name": "Registrations",
+            "description": "Hackathon Registration APIs"
+        },
+        {
+            "name": "Submissions",
+            "description": "Project Submission APIs"
+        },
+        {
+            "name": "Evaluations",
+            "description": "Judge Evaluation APIs"
+        },
+        {
+            "name": "Leaderboard",
+            "description": "Leaderboard APIs"
+        }
+    ],
+    "basePath": "/",
+    "paths": {
+        "/auth/register": {
+            "post": {
+                "tags": ["Auth"],
+                "summary": "Register User",
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "email": {
+                                    "type": "string"
+                                },
+                                "password": {
+                                    "type": "string"
+                                },
+                                "dob": {
+                                    "type": "string",
+                                    "example": "2005-05-17"
+                                },
+                                "role": {
+                                    "type": "string"
+                                },
+                                "phno": {
+                                    "type": "string"
+                                },
+                                "college": {
+                                    "type": "string"
+                                },
+                                "github": {
+                                    "type": "string"
+                                },
+                                "linkedin": {
+                                    "type": "string"
+                                },
+                                "skills": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "tags": ["Auth"],
+                "summary": "Login User",
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "email": {
+                                    "type": "string"
+                                },
+                                "password": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Login Success"
+                    }
+                }
+            }
+        },
+        "/user/get-all-users": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get All Users",
+                "responses": {
+                    "200": {
+                        "description": "Users fetched successfully"
+                    }
+                }
+            }
+        },
+        "/user/get-user/{user_id}": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get User By ID",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User found"
+                    }
+                }
+            }
+        },
+        "/user/update-user/{user_id}": {
+            "put": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Update User",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User updated"
+                    }
+                }
+            }
+        },
+        "/user/deactivate-user/{user_id}": {
+            "put": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Deactivate User",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User deactivated"
+                    }
+                }
+            }
+        },
+        "/user/delete-user/{user_id}": {
+            "delete": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Delete User",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User deleted"
+                    }
+                }
+            }
+        },
+        "/registration/get-register/{registration_id}": {
+            "get": {
+                "tags": [
+                    "Registrations"
+                ],
+                "summary": "Get Registration",
+                "parameters": [
+                    {
+                        "name": "registration_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Registration found"
+                    }
+                }
+            }
+        },
+        "/registration/update-register/{registration_id}": {
+            "put": {
+                "tags": [
+                    "Registrations"
+                ],
+                "summary": "Update Registration",
+                "parameters": [
+                    {
+                        "name": "registration_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Registration updated"
+                    }
+                }
+            }
+        },
+        "/registration/delete-register/{registration_id}": {
+            "delete": {
+                "tags": [
+                    "Registrations"
+                ],
+                "summary": "Delete Registration",
+                "parameters": [
+                    {
+                        "name": "registration_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Registration deleted"
+                    }
+                }
+            }
+        },
+        "/submission/get-all-project/{team_id}": {
+            "get": {
+                "tags": [
+                    "Submissions"
+                ],
+                "summary": "Get Team Submissions",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/submission/get-all-submission/{hackathon_id}": {
+            "get": {
+                "tags": [
+                    "Submissions"
+                ],
+                "summary": "Get Hackathon Submissions",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/submission/get-all-sub-problem/{problem_id}": {
+            "get": {
+                "tags": [
+                    "Submissions"
+                ],
+                "summary": "Get Problem Submissions",
+                "parameters": [
+                    {
+                        "name": "problem_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/submission/get-submission/{submission_id}": {
+            "get": {
+                "tags": [
+                    "Submissions"
+                ],
+                "summary": "Get Submission",
+                "parameters": [
+                    {
+                        "name": "submission_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/submission/update-sub/{submission_id}": {
+            "put": {
+                "tags": [
+                    "Submissions"
+                ],
+                "summary": "Update Submission",
+                "parameters": [
+                    {
+                        "name": "submission_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Updated"
+                    }
+                }
+            }
+        },
+        "/submission/delete-sub/{submission_id}": {
+            "delete": {
+                "tags": [
+                    "Submissions"
+                ],
+                "summary": "Delete Submission",
+                "parameters": [
+                    {
+                        "name": "submission_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted"
+                    }
+                }
+            }
+        },
+        "/evaluation/evaluations/{submission_id}": {
+            "get": {
+                "tags": [
+                    "Evaluations"
+                ],
+                "summary": "Get Submission Evaluations",
+                "parameters": [
+                    {
+                        "name": "submission_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/evaluation/update-evaluation/{evaluation_id}/{judge_id}/{submission_id}": {
+            "put": {
+                "tags": [
+                    "Evaluations"
+                ],
+                "summary": "Update Evaluation",
+                "parameters": [
+                    {
+                        "name": "evaluation_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "judge_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "submission_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Updated"
+                    }
+                }
+            }
+        },
+        "/evaluation/delete-evaluation/{evaluation_id}": {
+            "delete": {
+                "tags": [
+                    "Evaluations"
+                ],
+                "summary": "Delete Evaluation",
+                "parameters": [
+                    {
+                        "name": "evaluation_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted"
+                    }
+                }
+            }
+        },
+        "/leaderboard/update-leaderboard/{hackathon_id}": {
+            "put": {
+                "tags": [
+                    "Leaderboard"
+                ],
+                "summary": "Update Leaderboard",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Updated"
+                    }
+                }
+            }
+        },
+        "/leaderboard/team-rank/{team_id}/{hackathon_id}": {
+            "get": {
+                "tags": [
+                    "Leaderboard"
+                ],
+                "summary": "Get Team Rank",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/team/create-team": {
+            "post": {
+                "tags": ["Teams"],
+                "summary": "Create Team",
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "team_name": {
+                                    "type": "string"
+                                },
+                                "leader_id": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Team Created"
+                    }
+                }
+            }
+        },
+        "/team/get-all-teams": {
+            "get": {
+                "tags": ["Teams"],
+                "summary": "Get All Teams",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/team/get-team/{team_id}": {
+            "get": {
+                "tags": ["Teams"],
+                "summary": "Get Team",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/team/add-member/{team_id}": {
+            "put": {
+                "tags": ["Teams"],
+                "summary": "Add Member",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "user_id": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Member Added"
+                    }
+                }
+            }
+        },
+        "/team/remove-member/{team_id}": {
+            "put": {
+                "tags": ["Teams"],
+                "summary": "Remove Member",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "user_id": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Member Removed"
+                    }
+                }
+            }
+        },
+        "/team/rename-team/{team_id}": {
+            "put": {
+                "tags": ["Teams"],
+                "summary": "Rename Team",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "team_name": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Renamed"
+                    }
+                }
+            }
+        },
+        "/team/delete-team/{team_id}": {
+            "delete": {
+                "tags": ["Teams"],
+                "summary": "Delete Team",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted"
+                    }
+                }
+            }
+        },
+        "/team/get-user-teams/{user_id}": {
+            "get": {
+                "tags": ["Teams"],
+                "summary": "Get User Teams",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/hackathon/create-hackathon": {
+            "post": {
+                "tags": ["Hackathons"],
+                "summary": "Create Hackathon",
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string"
+                                },
+                                "theme": {
+                                    "type": "string"
+                                },
+                                "start_date": {
+                                    "type": "string",
+                                    "example": "2026-06-10"
+                                },
+                                "end_date": {
+                                    "type": "string",
+                                    "example": "2026-06-15"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Hackathon Created"
+                    }
+                }
+            }
+        },
+        "/hackathon/get-all-hackathon": {
+            "get": {
+                "tags": ["Hackathons"],
+                "summary": "Get All Hackathons",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/hackathon/get-hackathon/{hackathon_id}": {
+            "get": {
+                "tags": ["Hackathons"],
+                "summary": "Get Hackathon",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/hackathon/update-hackathon/{hackathon_id}": {
+            "put": {
+                "tags": ["Hackathons"],
+                "summary": "Update Hackathon",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string"
+                                },
+                                "theme": {
+                                    "type": "string"
+                                },
+                                "start_date": {
+                                    "type": "string"
+                                },
+                                "end_date": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Updated"
+                    }
+                }
+            }
+        },
+        "/hackathon/delete-hackathon/{hackathon_id}": {
+            "delete": {
+                "tags": ["Hackathons"],
+                "summary": "Delete Hackathon",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted"
+                    }
+                }
+            }
+        },
+        "/hackathon/active-hackathons": {
+            "get": {
+                "tags": ["Hackathons"],
+                "summary": "Get Active Hackathons",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/hackathon/upcoming-hackathons": {
+            "get": {
+                "tags": ["Hackathons"],
+                "summary": "Get Upcoming Hackathons",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/problem/add-problem/{hackathon_id}": {
+            "post": {
+                "tags": ["Problems"],
+                "summary": "Add Problem",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string"
+                                },
+                                "difficulty": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                },
+                                "domain": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Problem Added"
+                    }
+                }
+            }
+        },
+        "/problem/problems/{hackathon_id}": {
+            "get": {
+                "tags": ["Problems"],
+                "summary": "Get All Problems",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/problem/problem/{hackathon_id}/{problem_id}": {
+            "get": {
+                "tags": ["Problems"],
+                "summary": "Get Single Problem",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "problem_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/problem/update-problem/{hackathon_id}/{problem_id}": {
+            "put": {
+                "tags": ["Problems"],
+                "summary": "Update Problem",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "problem_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string"
+                                },
+                                "difficulty": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                },
+                                "domain": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Updated"
+                    }
+                }
+            }
+        },
+        "/problem/delete-problem/{hackathon_id}/{problem_id}": {
+            "delete": {
+                "tags": ["Problems"],
+                "summary": "Delete Problem",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "problem_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted"
+                    }
+                }
+            }
+        },
+        "/registration/register/{team_id}/{hackathon_id}": {
+            "post": {
+                "tags": ["Registrations"],
+                "summary": "Register Team",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "idea": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Registered"
+                    }
+                }
+            }
+        },
+        "/registration/get-all/{hackathon_id}": {
+            "get": {
+                "tags": ["Registrations"],
+                "summary": "Get Registrations By Hackathon",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/registration/get_all_register/{team_id}": {
+            "get": {
+                "tags": ["Registrations"],
+                "summary": "Get Registrations By Team",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/submission/submit-project/{team_id}/{hackathon_id}/{problem_id}": {
+            "post": {
+                "tags": ["Submissions"],
+                "summary": "Submit Project",
+                "parameters": [
+                    {
+                        "name": "team_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "problem_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "github_link": {
+                                    "type": "string"
+                                },
+                                "demo_link": {
+                                    "type": "string"
+                                },
+                                "ppt_link": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Submitted"
+                    }
+                }
+            }
+        },
+        "/evaluation/evaluate/{submission_id}/{judge_id}": {
+            "post": {
+                "tags": ["Evaluations"],
+                "summary": "Evaluate Submission",
+                "parameters": [
+                    {
+                        "name": "submission_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "judge_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "innovation_score": {
+                                    "type": "integer"
+                                },
+                                "technical_score": {
+                                    "type": "integer"
+                                },
+                                "uiux_score": {
+                                    "type": "integer"
+                                },
+                                "presentation_score": {
+                                    "type": "integer"
+                                },
+                                "feedback": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Evaluation Added"
+                    }
+                }
+            }
+        },
+        "/leaderboard/get-leaderboard/{hackathon_id}": {
+            "get": {
+                "tags": ["Leaderboard"],
+                "summary": "Get Leaderboard",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/leaderboard/generate-leaderboard/{hackathon_id}": {
+            "post": {
+                "tags": ["Leaderboard"],
+                "summary": "Generate Leaderboard",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Generated"
+                    }
+                }
+            }
+        },
+        "/leaderboard/top-teams/{hackathon_id}/{limit}": {
+            "get": {
+                "tags": ["Leaderboard"],
+                "summary": "Top Teams",
+                "parameters": [
+                    {
+                        "name": "hackathon_id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "path",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        }
+    }
+}

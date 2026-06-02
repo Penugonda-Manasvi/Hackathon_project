@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Teams</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/dashboard">Dashboard</a>
+            <a href="/hackathons">Hackathons</a>
+            <a href="/">Home</a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1>
+            My Teams
+        </h1>
+
+        <div class="create-team-card">
+
+            <h2>Create New Team</h2>
+
+            <form id="createTeamForm">
+
+                <input
+                    type="text"
+                    id="teamName"
+                    placeholder="Enter Team Name"
+                    required>
+
+                <button
+                    type="submit"
+                    class="btn">
+
+                    Create Team
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <section class="dashboard-section">
+
+            <h2>
+                Your Teams
+            </h2>
+
+            <div
+                id="teamsContainer"
+                class="feature-grid">
+
+            </div>
+
+        </section>
+
+    </section>
+    <div id="toast"></div>
+    <div id="memberModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <h2>
+            Add Team Member
+        </h2>
+
+        <input
+            type="text"
+            id="memberId"
+            placeholder="Enter User ID">
+
+        <button
+            id="addMemberBtn"
+            class="btn">
+
+            Add Member
+
+        </button>
+
+    </div>
+
+</div>
+    <script src="{{ url_for('static', filename='js/teams.js') }}"></script>
+
+</body>
+
+</html>

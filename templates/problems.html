@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Problems</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/hackathons">
+                Hackathons
+            </a>
+
+            <a href="/teams">
+                Teams
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-container">
+
+        <h1>
+            Problem Statements
+        </h1>
+
+        <div
+            id="hackathonSelector"
+            class="feature-grid">
+
+        </div>
+
+        <div
+            id="problemsContainer"
+            class="feature-grid">
+
+        </div>
+
+    </section>
+
+    <div id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/problems.js') }}"></script>
+
+</body>
+
+</html>

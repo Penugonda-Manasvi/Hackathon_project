@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hackathon Platform</title>
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h2>Hackathon Platform</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-left">
+
+                <h1>
+                    Build. Innovate. Compete.
+                </h1>
+
+                <p>
+                    Join hackathons, create teams,
+                    solve real-world problems and
+                    showcase your innovation.
+                </p><br><br>
+
+                <div class="hero-buttons">
+
+                    <a href="/register" class="btn">
+                        Register Now
+                    </a>
+
+                    <a href="/login" class="btn">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-right">
+
+                <div class="dashboard-preview">
+
+                    <h3>Platform Overview</h3>
+
+                    <div class="preview-stat">
+                        <span>Users</span>
+                        <strong id="heroUsers">0</strong>
+                    </div>
+
+                    <div class="preview-stat">
+                        <span>Teams</span>
+                        <strong id="heroTeams">0</strong>
+                    </div>
+
+                    <div class="preview-stat">
+                        <span>Hackathons</span>
+                        <strong id="heroHackathons">0</strong>
+                    </div>
+
+                    <div class="preview-stat">
+                        <span>Active</span>
+                        <strong id="heroActive">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+    <h2>Active Hackathons</h2>
+
+    <div
+        id="hackathonContainer"
+        class="feature-grid">
+
+    </div>
+
+</section>
+
+    <!-- FEATURES -->
+
+    <section class="section">
+
+        <h2>Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Team Collaboration</h3>
+                <p>Create and manage hackathon teams.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Hackathon Registration</h3>
+                <p>Join active hackathons instantly.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Problem Statements</h3>
+                <p>Browse real-world challenges.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📤</div>
+                <h3>Project Submission</h3>
+                <p>Submit solutions and track status.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Judge Evaluation</h3>
+                <p>Transparent scoring and reviews.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Live Leaderboard</h3>
+                <p>Track rankings in real time.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section">
+
+        <h2>How It Works</h2>
+
+        <div class="timeline">
+
+            <div class="step">
+                <span>1</span>
+                <p>Create Account</p>
+            </div>
+
+            <div class="step">
+                <span>2</span>
+                <p>Create Team</p>
+            </div>
+
+            <div class="step">
+                <span>3</span>
+                <p>Join Hackathon</p>
+            </div>
+
+            <div class="step">
+                <span>4</span>
+                <p>Choose Problem</p>
+            </div>
+
+            <div class="step">
+                <span>5</span>
+                <p>Submit Project</p>
+            </div>
+
+            <div class="step">
+                <span>6</span>
+                <p>Evaluation</p>
+            </div>
+
+            <div class="step">
+                <span>7</span>
+                <p>Leaderboard</p>
+            </div>
+
+        </div>
+
+    </section>
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h3>Hackathon Platform</h3>
+
+                <p>
+                    Build. Innovate. Compete.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h4>Quick Links</h4>
+
+                <a href="/">Home</a>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Hackathon Platform. All Rights Reserved.
+        </div>
+
+    </footer>
+</body>
+
+</html>

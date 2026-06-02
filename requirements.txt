@@ -1,0 +1,10 @@
+Flask
+flask-swagger-ui
+pymongo
+flask-pymongo
+mongoengine
+PyJWT
+bcrypt
+Werkzeug
+python-dotenv
+gunicorn
